@@ -1,0 +1,40 @@
+version: 2
+possible_duplicate_window_seconds: 2
+source_hosts:
+  - example.com
+  - www.example.com
+# Test sites left out of the Superset snapshot only; Databricks keeps every host.
+report_excluded_hosts:
+  - localhost
+  - staging.example.com
+events:
+  download_cta_click:
+    click_type: cta
+    destinations:
+      - host: example.com
+        path: /downloads/
+      - host: www.example.com
+        path: /downloads/
+  # Any path on the updates host is accepted; unmatched file names keep unknown asset fields.
+  installer_download:
+    click_type: installer
+    destinations:
+      - host: updates.example.com
+excluded_events:
+  - downloads_page_view
+  - click
+pending_raw_observation:
+  - file_download
+url_query_allowlist: []
+assets:
+  file_pattern: '^ExampleApp_(?P<version>\d+\.\d+\.\d+)_(?P<build>.+)\.(?P<extension>msi|deb|dmg)$'
+  formats:
+    msi:
+      target_os: Windows
+      architectures: {x64: x64}
+    deb:
+      target_os: Linux
+      architectures: {amd64: amd64}
+    dmg:
+      target_os: macOS
+      architectures: {aarch64: Apple silicon, x86_64: Intel}

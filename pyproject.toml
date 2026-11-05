@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ga4-pipeline"
+version = "0.1.1"
+description = "GA4 website reporting pipeline for Azure Databricks"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+  "databricks-sdk>=0.65,<1",
+  "google-cloud-bigquery>=3,<4",
+  "pyyaml>=6,<7",
+  "requests>=2.32,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<9",
+  "ruff>=0.13,<1",
+]
+
+[project.scripts]
+ga4-daily = "ga4_pipeline.orchestration.daily:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ga4_pipeline"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"sql" = "ga4_pipeline/sql"
+"config" = "ga4_pipeline/config"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests", "."]
+testpaths = ["tests"]
+addopts = "-m 'not cloud'"
+markers = [
+  "cloud: requires live cloud access (Databricks or BigQuery); excluded from local checks",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pyrefly]
+preset = "basic"
+search-path = ["src", "tests", "."]
+
+ignore-missing-imports = ["pyspark.*"]

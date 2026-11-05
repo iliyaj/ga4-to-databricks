@@ -1,0 +1,10 @@
+version: 1
+# A referrer host containing one of these labels is organic search, not a referral.
+search_engines:
+  - google
+  - bing
+  - duckduckgo
+  - yahoo
+  - ecosia
+  - baidu
+  - yandex

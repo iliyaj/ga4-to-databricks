@@ -1,0 +1,20 @@
+name: ga4pi33_daily_dev
+profile: ga4-dev
+workspace_dist: /Workspace/Shared/ga4-pipeline/dist
+environment_version: "2"
+sql_compute: job
+performance_target: STANDARD
+max_retries: 0
+retry_on_timeout: false
+disable_auto_optimization: true
+predictive_optimization: DISABLE
+catalog: analytics_dev
+source_project: your-gcp-project
+source_dataset: analytics_123456789
+pipeline_name: ga4pi16_ga4_daily_bronze
+connection_name: ga4_bigquery
+secret_scope: ga4pi33_daily
+secret_key: gcp-service-account-json
+schedule:
+  quartz_cron_expression: "0 0 23 * * ?"
+  timezone_id: Australia/Sydney

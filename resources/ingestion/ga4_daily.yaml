@@ -1,0 +1,16 @@
+# GA4 daily Bronze ingestion definition; credentials live in the Databricks connection only.
+# The connector needs `source_catalog` (the GCP project id) even though vendor examples omit it.
+version: 1
+pipeline_name: ga4pi16_ga4_daily_bronze
+schedule: none            # MVP runs are manual; unattended auth is unresolved
+source:
+  type: GA4_RAW_DATA
+  connection_name: ga4_bigquery
+  catalog: your-gcp-project
+  schema: analytics_123456789
+  table_families:
+    - name: events
+      destination_table: ga4_events
+destination:
+  catalog: analytics_dev
+  schema: bronze
