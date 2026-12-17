@@ -1,6 +1,6 @@
-# GA4 website pipeline
+# GA4 to Databricks Ingestion Pipeline
 
-GA4 website traffic and download-click reporting for example.com:
+GA4 (Google Analytics 4) website traffic and download-click reporting for example.com:
 Google BigQuery native export → Azure Databricks (Bronze/Silver/Gold) →
 Databricks SQL Warehouse → local Apache Superset. Website events only: no app
 telemetry, installs, activation or website-to-app linkage.
